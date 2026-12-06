@@ -112,7 +112,7 @@ Plan: 0 to add, 1 to change, 0 to destroy.
 - API キーは CLI の標準入力で Secrets Manager に登録した。Terraform では ARN だけを参照し、Lambda ロールに対象1件の GetSecretValue を許可した。Lambda は取得したキーを実行環境内でキャッシュした。
 - plan で IAM ポリシー1件の追加と Lambda 1件の更新を確認し、適用した。Lambda を直接呼び出し、同じ質問で HTTP 200 と本文を確認した。入力9、出力82トークンだった。今回の Gemini 呼び出しでは失敗を観測しなかった。HTTP エラー時は応答本文やキーをログに出さず、ステータス番号だけを残すようにした。
 - 元のコードと設定に戻し、IAM ポリシー1件の削除と Lambda 1件の更新を適用した。再計画は No changes。復元後は Using model: us.amazon.nova-lite-v1:0 と HTTP 200 を確認した。
-- Secrets Manager のシークレットは Terraform の管理外なので、講座の片付け時に削除する。
+- Secrets Manager のシークレットは Terraform の管理外なので、片付け時に別途削除した。
 
 ### 発展2 の記録
 
@@ -133,9 +133,7 @@ Plan: 0 to add, 1 to change, 0 to destroy.
 
 ## 片付け
 
-<!-- 宿題まで書き終え、もう AWS を使わないと決めたときに片付けて、この欄を書いて push します。
-     期限を過ぎても発展を続ける場合は「後で行う」を選んで予定の時期を書き、片付けたらこの欄を書き直して push します。 -->
-
-- 片付けの状況：済 / 後で行う（予定の時期：　　）
-- `terraform destroy` の最後の行：
-- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：
+- 削除計画で今回作成した36件のみを確認し、保存した計画を適用した。
+- 適用結果。Apply complete! Resources: 0 added, 0 changed, 36 destroyed.
+- Terraform state が空になったことを確認してから、state 用 S3 バケットを全バージョンと削除マーカーごと削除した。
+- 発展1で作成した Secrets Manager のシークレットも削除を実行した。
